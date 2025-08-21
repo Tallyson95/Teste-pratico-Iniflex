@@ -101,14 +101,15 @@ public class GerenciarFuncionario {
         NumberFormat formatadorMoeda = NumberFormat.getCurrencyInstance();
         StringBuilder sb = new StringBuilder();
 
-        sb.append(String.format("%-10s %-12s %-15s %-15s%n", "NOME", "NASCIMENTO", "SALÁRIO", "FUNÇÃO"));
+        sb.append(String.format("%-10s %-10s %-12s %-15s %-15s%n", "ID", "NOME", "NASCIMENTO", "SALÁRIO", "FUNÇÃO"));
         sb.append("------------------------------------------------------------\n");
 
         for (Funcionario func : listaFuncionarios) {
             String dataFormatada = func.getDataNascimento().format(formatoData);
             String salarioFormatado = formatadorMoeda.format(func.getSalario());
 
-            sb.append(String.format("%-10s %-12s %-15s %-15s%n",
+            sb.append(String.format("%-10s %-10s %-12s %-15s %-15s%n",
+                    func.getId_funcionario(),
                     func.getNome(),
                     dataFormatada,
                     salarioFormatado,

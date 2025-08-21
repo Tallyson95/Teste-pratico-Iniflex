@@ -11,6 +11,7 @@ public class Principal {
 
         if (!gerenciador.imprimirFuncionariosFormatados()){
             System.out.println("Erro ao inicializar o programa!");
+            return;
         }
     }
 }
