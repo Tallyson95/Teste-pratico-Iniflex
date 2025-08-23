@@ -6,11 +6,23 @@ import java.util.ArrayList;
 import java.util.List;
 import java.text.NumberFormat;
 import java.time.format.DateTimeFormatter;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class GerenciarFuncionario {
     private List<Funcionario> listaFuncionarios = new ArrayList<>();
 
     public GerenciarFuncionario(){
+    }
+
+    private String formatarData(LocalDate data) {
+        DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        return data.format(formatoData);
+    }
+
+    private String formatarSalario(BigDecimal salario) {
+        NumberFormat formatadorMoeda = NumberFormat.getCurrencyInstance();
+        return formatadorMoeda.format(salario);
     }
 
     public void adicionarFuncionarios() {
@@ -94,25 +106,19 @@ public class GerenciarFuncionario {
 
 
     public boolean imprimirFuncionariosFormatados() {
-        adicionarFuncionarios();
         if (listaFuncionarios.isEmpty()) return false;
 
-        DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        NumberFormat formatadorMoeda = NumberFormat.getCurrencyInstance();
         StringBuilder sb = new StringBuilder();
-
-        sb.append(String.format("%-10s %-10s %-12s %-15s %-15s%n", "ID", "NOME", "NASCIMENTO", "SALÁRIO", "FUNÇÃO"));
+        sb.append(String.format("%-10s %-10s %-12s %-15s %-15s%n",
+                "ID", "NOME", "NASCIMENTO", "SALÁRIO", "FUNÇÃO"));
         sb.append("------------------------------------------------------------\n");
 
         for (Funcionario func : listaFuncionarios) {
-            String dataFormatada = func.getDataNascimento().format(formatoData);
-            String salarioFormatado = formatadorMoeda.format(func.getSalario());
-
             sb.append(String.format("%-10s %-10s %-12s %-15s %-15s%n",
                     func.getId_funcionario(),
                     func.getNome(),
-                    dataFormatada,
-                    salarioFormatado,
+                    formatarData(func.getDataNascimento()),
+                    formatarSalario(func.getSalario()),
                     func.getFuncao()));
         }
 
@@ -120,10 +126,33 @@ public class GerenciarFuncionario {
         return true;
     }
 
-    // Outros métodos para os requisitos:
-    // - aplicarAumento(BigDecimal percentual)
-    // - agruparPorFuncao()
-    // - buscarAniversariantes(int... meses)
-    // - calcularTotalSalarios()
-    // - etc.
+    public void aumentarSalario(){
+        if (listaFuncionarios.isEmpty()) return;
+
+        for (Funcionario func : listaFuncionarios){
+            BigDecimal salarioAumentado = func.getSalario().multiply( new BigDecimal("1.10"));
+            func.setSalario(salarioAumentado);
+        }
+    }
+
+    public Map<String, List<Funcionario>> agruparPorFuncao() {
+        return listaFuncionarios.stream()
+                .collect(Collectors.groupingBy(Funcionario::getFuncao));
+    }
+
+    public void imprimirAgrupadoPorFuncao() {
+        Map<String, List<Funcionario>> agrupado = agruparPorFuncao();
+
+        System.out.println("\nFUNCIONÁRIOS AGRUPADOS POR FUNÇÃO");
+        for (String funcao : agrupado.keySet()) {
+            System.out.println("\n * " + funcao.toUpperCase() + ":");
+            for (Funcionario func : agrupado.get(funcao)) {
+                System.out.printf("   %s | Nasc: %s | Salário: %s%n",
+                        func.getNome(),
+                        formatarData(func.getDataNascimento()),
+                        formatarSalario(func.getSalario()));
+            }
+        }
+    }
+
 }
