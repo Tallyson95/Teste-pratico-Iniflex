@@ -158,7 +158,7 @@ public class GerenciarFuncionario {
     }
 
     public void imprimirFuncionariosPorMes(Integer mes1, Integer mes2){
-        if((mes1 < 1 || mes1 > 13) || (mes2 < 1 || mes2 > 13)){
+        if((mes1 < 1 || mes1 > 12) || (mes2 < 1 || mes2 > 12)){
             System.out.println("\nO MÊS ESCOLHIDO NÃO É VÁLIDO!");
             return;
         }
