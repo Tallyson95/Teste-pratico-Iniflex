@@ -13,15 +13,17 @@ public class Principal {
             System.out.println("Erro ao inicializar o programa!");
             return;
         }
-        System.out.println("\n\nRemovendo o funcionário João da lista");
+        System.out.println("\n\nREMOVENDO O FUNCIONÁRIO JOÃO DA LISTA ...");
         gerenciador.removerFuncionarioPorNome("João");
         gerenciador.imprimirFuncionariosFormatados();
-        System.out.println("\n\nSalários aumentados em 10%");
+        System.out.println("\n\nSALÁRIOS AUMENTADOS EM 10%");
         gerenciador.aumentarSalario();
         gerenciador.imprimirFuncionariosFormatados();
         gerenciador.imprimirAgrupadoPorFuncao();
         gerenciador.imprimirFuncionariosPorMes(10, 12);
         gerenciador.imprimirFuncionarioMaisVelho();
         gerenciador.imprimirEmOrdemAlfabetica();
+        gerenciador.salarioTotalFuncionarios();
+        gerenciador.qtdSalariosMinimos();
     }
 }

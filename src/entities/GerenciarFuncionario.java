@@ -1,6 +1,7 @@
 package entities;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -197,6 +198,39 @@ public class GerenciarFuncionario {
                         func.getNome(),
                         formatarData(func.getDataNascimento()),
                         formatarSalario(func.getSalario())));
+    }
+
+    public void salarioTotalFuncionarios(){
+        if (listaFuncionarios.isEmpty()) return;
+        BigDecimal total = new BigDecimal("0.0");
+        for (Funcionario func : listaFuncionarios){
+            total = total.add(func.getSalario());
+        }
+
+        NumberFormat formatador = NumberFormat.getCurrencyInstance();
+        System.out.println("\nSALÁRIO TOTAL DOS FUNCIONÁRIOS: " + formatador.format(total));
+    }
+
+    public void qtdSalariosMinimos() {
+        if (listaFuncionarios.isEmpty()) return;
+
+        BigDecimal salarioMinimo = new BigDecimal("1212.00");
+        NumberFormat formatador = NumberFormat.getNumberInstance();
+        formatador.setMaximumFractionDigits(1); // ← Apenas 1 casa decimal
+        formatador.setMinimumFractionDigits(1); // ← Sempre mostra 1 casa (0.5, 1.0, 2.5)
+
+        System.out.println("\nSALÁRIOS EM SALÁRIOS MÍNIMOS:");
+        System.out.printf("%-10s %-15s %-12s%n", "NOME", "SALÁRIO", "SALÁRIOS MÍNIMOS");
+        System.out.println("-------------------------------------");
+
+        for (Funcionario func : listaFuncionarios) {
+            BigDecimal qtdSalariosMinimos = func.getSalario().divide(salarioMinimo, 1, RoundingMode.HALF_UP); // 1 casa decimal
+
+            System.out.printf("%-10s %-15s %-12s%n",
+                    func.getNome(),
+                    formatarSalario(func.getSalario()),
+                    formatador.format(qtdSalariosMinimos) + "x");
+        }
     }
 
 }
