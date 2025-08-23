@@ -20,5 +20,8 @@ public class Principal {
         gerenciador.aumentarSalario();
         gerenciador.imprimirFuncionariosFormatados();
         gerenciador.imprimirAgrupadoPorFuncao();
+        gerenciador.imprimirFuncionariosPorMes(10, 12);
+        gerenciador.imprimirFuncionarioMaisVelho();
+        gerenciador.imprimirEmOrdemAlfabetica();
     }
 }

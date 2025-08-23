@@ -3,6 +3,7 @@ package entities;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.text.NumberFormat;
 import java.time.format.DateTimeFormatter;
@@ -153,6 +154,49 @@ public class GerenciarFuncionario {
                         formatarSalario(func.getSalario()));
             }
         }
+    }
+
+    public void imprimirFuncionariosPorMes(Integer mes1, Integer mes2){
+        if((mes1 < 1 || mes1 > 13) || (mes2 < 1 || mes2 > 13)){
+            System.out.println("\nO MÊS ESCOLHIDO NÃO É VÁLIDO!");
+            return;
+        }
+
+        System.out.println("\nFUNCIONÁRIOS AGRUPADOS POR MES DE NASCIMENTO " + mes1 + " E " + mes2);
+        for(Funcionario func : listaFuncionarios){
+            if(func.getDataNascimento().getMonthValue() == mes1  || func.getDataNascimento().getMonthValue() == mes2){
+                System.out.printf("   %s | Nasc: %s | Salário: %s%n",
+                        func.getNome(),
+                        formatarData(func.getDataNascimento()),
+                        formatarSalario(func.getSalario()));
+            }
+        }
+
+    }
+
+    public void imprimirFuncionarioMaisVelho() {
+        if (listaFuncionarios.isEmpty()) return;
+
+        Funcionario maisVelho = listaFuncionarios.stream()
+                .min(Comparator.comparing(Funcionario::getDataNascimento))
+                .get();
+
+        int idade = LocalDate.now().getYear() - maisVelho.getDataNascimento().getYear();
+
+        System.out.println("\nFUNCIONÁRIO MAIS VELHO:");
+        System.out.printf("Nome: %s | Idade: %d anos%n", maisVelho.getNome(), idade);
+    }
+
+    public void imprimirEmOrdemAlfabetica() {
+        if (listaFuncionarios.isEmpty()) return;
+
+        System.out.println("\nFUNCIONÁRIOS EM ORDEM ALFABÉTICA:");
+        listaFuncionarios.stream()
+                .sorted(Comparator.comparing(Funcionario::getNome))
+                .forEach(func -> System.out.printf(" %s | Nasc: %s | Salário: %s%n",
+                        func.getNome(),
+                        formatarData(func.getDataNascimento()),
+                        formatarSalario(func.getSalario())));
     }
 
 }
